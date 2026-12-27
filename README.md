@@ -76,11 +76,3 @@ Le détail des anomalies est dans [`docs/anomalies.md`](docs/anomalies.md) et ce
 | À compléter | C — données externes, carte, soutenance | À compléter |
 | À compléter | D — profil des données, squelette du tableau de bord | À compléter |
 
-## Récupérer les données
-
-1. Créer l'environnement : python -m venv .venv puis pip install -r requirements.txt
-2. Lancer : python src/download.py
-3. Le fichier data/processed/dvf_<département>.parquet est créé.
-
-Source : DGFiP, retraité par Etalab, Licence Etalab 2.0.
-URL : https://files.data.gouv.fr/geo-dvf/

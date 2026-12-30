@@ -90,8 +90,7 @@ def extraire_departement(nom: str, url: str) -> Path:
     with requests.get(url, stream=True, timeout=120) as reponse:
         reponse.raise_for_status()
         with open(complet, "wb") as fichier:
-            for bloc in reponse.iter_content(chunk_size=1024 * 1024):
-                fichier.write(bloc)
+            fichier.writelines(reponse.iter_content(chunk_size=1024 * 1024))
 
     gardes = []
     for morceau in pd.read_csv(

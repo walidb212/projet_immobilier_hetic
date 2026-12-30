@@ -46,8 +46,9 @@ pip install -r requirements.txt
 ## Reproduire l'analyse
 
 1. Télécharger les données : `python src/download.py`
-2. Exécuter `notebooks/01_exploration.ipynb`
-3. Lancer le tableau de bord : `streamlit run app/dashboard.py`
+2. Nettoyer les ventes : `python src/clean.py`
+3. Exécuter `notebooks/01_exploration.ipynb`
+4. Lancer le tableau de bord : `streamlit run app/dashboard.py`
 
 ## Résultats principaux
 

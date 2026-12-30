@@ -51,14 +51,14 @@ Pour ajouter une décision : une nouvelle entrée, avec le numéro suivant. Une 
 - **Date** : 22/12/2026
 - **Décision** : garder les ventes qui contiennent exactement une maison ou un appartement, sans local commercial.
 - **Justification** : avec plusieurs biens pour un seul prix, on ne peut pas attribuer un prix au m² à chacun.
-- **Effet** : 4 105 ventes de plusieurs logements et 965 ventes avec local commercial retirées dans le 92.
+- **Effet** : 3 718 ventes de plusieurs logements et 978 ventes avec local commercial retirées dans le 92.
 
 ### D8. Retirer les prix au m² aberrants par l'écart interquartile
 
 - **Date** : 14/12/2026
 - **Décision** : retirer les prix au m² situés à plus de 1,5 fois l'écart interquartile sous le premier quartile ou au-dessus du troisième, séparément pour les appartements et les maisons.
 - **Justification** : la règle est connue, reproductible et citée dans le cahier des charges. Le calcul par type évite de juger une maison sur les prix des appartements.
-- **Effet** : 3 128 ventes retirées dans le 92. Bornes : 1 134 à 12 494 €/m² pour les appartements, 824 à 15 115 €/m² pour les maisons.
+- **Effet** : 3 145 ventes retirées dans le 92. Bornes : 1 134 à 12 494 €/m² pour les appartements, 796 à 15 184 €/m² pour les maisons.
 - **Limite** : quelques ventes de luxe réelles peuvent être retirées.
 
 ## Méthode

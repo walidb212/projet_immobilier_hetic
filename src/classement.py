@@ -13,12 +13,15 @@ def classer_communes(ventes: pd.DataFrame, budget: int = BUDGET) -> pd.DataFrame
     valeur_fonciere et prix_m2.
     - part_budget_pct : part des ventes conclues au budget ou moins, en %
     - surface_achetable_m2 : budget divisé par le prix médian au m²
+    Une commune est identifiée par son code : son nom peut varier dans DVF
+    (ANO-14), on affiche le plus fréquent.
     Sous 20 ventes, la commune reste dans le tableau, sans rang ni indicateur.
     """
     communes = (
         ventes.assign(dans_budget=ventes["valeur_fonciere"] <= budget)
-        .groupby(["code_commune", "nom_commune"])
+        .groupby("code_commune")
         .agg(
+            nom_commune=("nom_commune", lambda noms: noms.mode()[0]),
             nb_ventes=("prix_m2", "size"),
             part_budget_pct=("dans_budget", "mean"),
             prix_median_m2=("prix_m2", "median"),

@@ -19,7 +19,7 @@ Anomalies repérées dans les données DVF des Hauts-de-Seine, avec leur traitem
 
 - **Colonne** : `type_local`
 - **Description** : une même maison apparaît sur plusieurs lignes, une par nature de terrain (sol, jardin, terrain d'agrément).
-- **Ampleur** : 507 lignes répétées.
+- **Ampleur** : 507 lignes répétées sur 339 857 (0,1 %).
 - **Cause** : le terrain d'une parcelle est découpé par nature de culture.
 - **Traitement** : lignes identiques d'une maison dédoublonnées avant de compter les logements.
 - **Impact** : sans ce traitement, environ 370 ventes de maison seraient prises pour des ventes de plusieurs logements et retirées à tort.
@@ -31,7 +31,7 @@ Anomalies repérées dans les données DVF des Hauts-de-Seine, avec leur traitem
 
 - **Colonne** : `valeur_fonciere`
 - **Description** : le prix de la vente est vide.
-- **Ampleur** : 1 193 lignes, une par mutation.
+- **Ampleur** : 1 193 lignes sur 339 857 (0,4 %), une par mutation.
 - **Cause** : non précisée par la source.
 - **Traitement** : ventes retirées. Après les autres filtres, il en restait 134.
 - **Impact** : négligeable sur les médianes.
@@ -40,7 +40,7 @@ Anomalies repérées dans les données DVF des Hauts-de-Seine, avec leur traitem
 
 - **Colonne** : `valeur_fonciere`
 - **Description** : des logements sont vendus à un prix sans rapport avec le marché, par exemple 1 €.
-- **Ampleur** : 153 ventes à 1 000 € ou moins, dont 31 à 1 €.
+- **Ampleur** : 153 ventes sur 91 621 (0,2 %) à 1 000 € ou moins, dont 31 à 1 €.
 - **Cause** : probable cession symbolique ou erreur de saisie, non vérifiable dans DVF.
 - **Traitement** : retirées par la règle de l'écart interquartile (ANO-08).
 - **Impact** : faible sur la médiane, fort sur une moyenne ou un minimum.
@@ -49,7 +49,7 @@ Anomalies repérées dans les données DVF des Hauts-de-Seine, avec leur traitem
 
 - **Colonne** : `nombre_pieces_principales`
 - **Description** : la valeur 0 est renseignée pour des logements.
-- **Ampleur** : 50 ventes sur 91 621.
+- **Ampleur** : 50 ventes sur 91 621 (0,1 %).
 - **Cause** : probablement des studios codés 0, ou une valeur non renseignée.
 - **Traitement** : ventes gardées et classées en T1 (décision D11).
 - **Impact** : négligeable.
@@ -80,8 +80,8 @@ Anomalies repérées dans les données DVF des Hauts-de-Seine, avec leur traitem
 - **Description** : une même commune peut porter deux noms, avec ou sans tirets (« Bois Colombes », « Bois-Colombes »). Des accents manquent (« Asnieres-sur-Seine »). Une vente porte le code d'Antony (92002) et le nom de Châtenay-Malabry.
 - **Ampleur** : 50 noms pour 36 codes dans les données brutes. Après nettoyage, il reste 36 noms et la vente mal nommée.
 - **Cause** : saisie non uniforme dans la source.
-- **Traitement** : identifier une commune par `code_commune`. Reste à corriger dans `src/classement.py`, qui regroupe aussi par nom.
-- **Impact** : le classement affiche une 37e ligne, sans rang ni indicateur. L'effet sur Antony est négligeable : une vente en moins sur environ 3 300.
+- **Traitement** : identifier une commune par `code_commune`. Corrigé dans `src/classement.py` (PR #50), qui regroupait aussi par nom.
+- **Impact** : sans ce traitement, le classement affichait une 37e ligne et Antony perdait une vente sur environ 3 300.
 
 ## Valeurs aberrantes
 
@@ -98,7 +98,7 @@ Anomalies repérées dans les données DVF des Hauts-de-Seine, avec leur traitem
 
 - **Colonne** : `type_local`, `valeur_fonciere`
 - **Description** : une vente réunit plusieurs logements, ou un logement et un local commercial, pour un prix global.
-- **Ampleur** : 3 718 ventes de plusieurs logements et 978 ventes avec local commercial.
+- **Ampleur** : sur 96 452 ventes avec logement, 3 718 en comptent plusieurs (3,9 %) et 978 autres ont un local commercial (1,0 %).
 - **Cause** : immeubles vendus en bloc, ventes groupées.
 - **Traitement** : ventes retirées (décision D7). Les biens sont comptés sur la vente entière avant de filtrer.
 - **Impact** : évite d'attribuer tout le prix à un seul logement. Le prix des caves et parkings reste inclus dans celui du logement.

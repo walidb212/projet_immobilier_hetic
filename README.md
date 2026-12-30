@@ -75,3 +75,4 @@ Le détail des anomalies est dans [`docs/anomalies.md`](docs/anomalies.md) et ce
 | À compléter | B — nettoyage, comparaison des communes, dépôt Git | À compléter |
 | À compléter | C — données externes, carte, soutenance | À compléter |
 | À compléter | D — profil des données, squelette du tableau de bord | À compléter |
+

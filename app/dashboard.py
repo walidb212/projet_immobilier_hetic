@@ -10,12 +10,14 @@ puis l'ajouter au dictionnaire VUES.
 import sys
 from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.append(str(RACINE / "src"))
 
+from classement import BUDGET, SEUIL_VENTES, classer_communes
 from outliers import retirer_aberrants
 
 VENTES = RACINE / "data" / "processed" / "ventes_92.parquet"
@@ -71,8 +73,68 @@ def vue_ventes(ventes: pd.DataFrame) -> None:
     st.bar_chart(par_periode, x_label="Période", y_label="Ventes")
 
 
+def vue_classement(ventes: pd.DataFrame) -> None:
+    """Communes classées selon ce que le budget permet d'acheter."""
+    budget = f"{BUDGET:,} €".replace(",", " ")
+    classement = classer_communes(ventes)
+    classees = classement.dropna(subset=["rang"])
+
+    st.subheader(f"Où acheter avec {budget} ?")
+    st.caption(
+        "Budget hors frais de notaire. Surface achetable : budget divisé par le "
+        f"prix médian au m². Pas d'indicateur sous {SEUIL_VENTES} ventes."
+    )
+    if classees.empty:
+        st.info("Trop peu de ventes pour classer les communes de cette sélection")
+    else:
+        barres = (
+            alt.Chart(classees)
+            .mark_bar()
+            .encode(
+                x=alt.X("part_budget_pct", title=f"Ventes à {budget} ou moins (%)"),
+                y=alt.Y("nom_commune", title=None, sort=None),
+                tooltip=[
+                    alt.Tooltip("nom_commune", title="Commune"),
+                    alt.Tooltip("part_budget_pct", title="Part (%)", format=".0f"),
+                    alt.Tooltip("nb_ventes", title="Ventes"),
+                ],
+            )
+            .properties(height=60 + 22 * len(classees))
+            .configure_axis(labelLimit=200)
+        )
+        st.altair_chart(barres)
+
+    st.dataframe(
+        classement,
+        hide_index=True,
+        column_order=[
+            "rang",
+            "nom_commune",
+            "part_budget_pct",
+            "surface_achetable_m2",
+            "prix_median_m2",
+            "nb_ventes",
+        ],
+        column_config={
+            "rang": "Rang",
+            "nom_commune": "Commune",
+            "part_budget_pct": st.column_config.NumberColumn(
+                f"Ventes à {budget} ou moins", format="%.0f %%"
+            ),
+            "surface_achetable_m2": st.column_config.NumberColumn(
+                "Surface achetable", format="%.0f m²"
+            ),
+            "prix_median_m2": st.column_config.NumberColumn(
+                "Prix médian au m²", format="%.0f €"
+            ),
+            "nb_ventes": "Ventes",
+        },
+    )
+
+
 VUES = {
     "Ventes": vue_ventes,
+    "Classement des communes": vue_classement,
 }
 
 

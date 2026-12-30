@@ -3,13 +3,18 @@
 Source population : Insee, populations de référence 2023
 https://www.insee.fr/fr/statistiques/8680726
 """
+import io
+import zipfile
 from pathlib import Path
 
 import pandas as pd
+import requests
 
 DEPARTEMENT = "92"
 SEUIL_VENTES = 20  # décision D10
+URL_INSEE = "https://www.insee.fr/fr/statistiques/fichier/8680726/ensemble.zip"
 
+# Chemins relatifs à la racine du projet (aucun chemin absolu)
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_PROCESSED = RACINE / "data" / "processed"
 FICHIER_INSEE = RACINE / "data" / "raw" / "insee" / "donnees_communes.csv"
@@ -17,13 +22,29 @@ FICHIER_DVF = DOSSIER_PROCESSED / f"dvf_{DEPARTEMENT}_brut.parquet"
 SORTIE = DOSSIER_PROCESSED / f"ventes_pour_1000_hab_{DEPARTEMENT}.parquet"
 
 
+def telecharger_population() -> Path:
+    """Télécharge les populations de référence Insee (sauf si déjà présentes)."""
+    if FICHIER_INSEE.exists():
+        print("Population Insee : déjà téléchargée")
+        return FICHIER_INSEE
+    FICHIER_INSEE.parent.mkdir(parents=True, exist_ok=True)
+    print(f"Population Insee : téléchargement de {URL_INSEE}")
+    reponse = requests.get(
+        URL_INSEE, timeout=120, headers={"User-Agent": "projet-immobilier-hetic"}
+    )
+    reponse.raise_for_status()
+    with zipfile.ZipFile(io.BytesIO(reponse.content)) as archive:
+        FICHIER_INSEE.write_bytes(archive.read("donnees_communes.csv"))
+    return FICHIER_INSEE
+
+
 def charger_population() -> pd.DataFrame:
     """Charge les populations de référence des communes du département."""
     df = pd.read_csv(
-        FICHIER_INSEE,
+        telecharger_population(),
         sep=";",
         usecols=["DEP", "COM", "Commune", "PMUN", "PTOT"],
-        dtype={"DEP": str, "COM": str},  
+        dtype={"DEP": str, "COM": str},  # texte : garde le zéro initial
     )
     df = df[df["DEP"] == DEPARTEMENT]
     df = df.rename(
@@ -38,7 +59,10 @@ def charger_population() -> pd.DataFrame:
 
 
 def compter_ventes(dvf: pd.DataFrame) -> pd.DataFrame:
-    """Compte les ventes de logements par commune (une vente = un id_mutation)."""
+    """Compte les ventes de logements par commune (une vente = un id_mutation).
+
+    Le total porte sur toute la période (5 ans), pas sur une année.
+    """
     logements = dvf[
         (dvf["nature_mutation"] == "Vente")
         & dvf["type_local"].isin(["Maison", "Appartement"])
@@ -71,9 +95,9 @@ def joindre(ventes: pd.DataFrame, population: pd.DataFrame) -> pd.DataFrame:
 
 
 def calculer_ventes_pour_1000(df: pd.DataFrame) -> pd.DataFrame:
-    """Ajoute les ventes pour 1 000 habitants et l'indicateur du seuil de ventes."""
+    """Ajoute les ventes pour 1 000 habitants, cumulées sur 5 ans."""
     df = df.copy()
-    df["ventes_pour_1000_hab"] = (
+    df["ventes_pour_1000_hab_5_ans"] = (
         df["nb_ventes"] / df["population_municipale"] * 1000
     )
     df["assez_de_ventes"] = df["nb_ventes"] >= SEUIL_VENTES
@@ -94,7 +118,9 @@ def main() -> None:
     resultat.to_parquet(SORTIE, index=False)
 
     print(f"{len(resultat)} communes enregistrées dans {SORTIE}")
-    print(resultat.sort_values("ventes_pour_1000_hab", ascending=False).head(5))
+    print(
+        resultat.sort_values("ventes_pour_1000_hab_5_ans", ascending=False).head(5)
+    )
 
 
 if __name__ == "__main__":

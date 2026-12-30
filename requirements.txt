@@ -8,5 +8,6 @@ pyarrow==26.0.1
 python-dateutil==4.0.0
 requests==2.34.2
 ruff==0.17.8
+streamlit==1.69.0
 tzdata==2026.6
 urllib3==2.8.1

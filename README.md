@@ -73,8 +73,8 @@ Le détail des anomalies est dans [`docs/anomalies.md`](docs/anomalies.md) et ce
 
 | Membre | Rôle | GitHub |
 | --- | --- | --- |
-| À compléter | A — chef de projet, indicateurs et évolution des prix | Jerem-Bri |
-| À compléter | B — nettoyage, comparaison des communes, dépôt Git | À compléter |
-| À compléter | C — données externes, carte, soutenance | À compléter |
-| À compléter | D — profil des données, squelette du tableau de bord | À compléter |
+| Jérémie Brissière | A — chef de projet, indicateurs et évolution des prix | Jerem-Bri |
+| Mohammed Oulhamid | B — nettoyage, comparaison des communes, dépôt Git | oulhamidmed-design |
+| Dylan Rami | C — données externes, carte, soutenance | Dylan-For-AI |
+| Walid Bouzidane | D — profil des données, squelette du tableau de bord | walidb212 |
 

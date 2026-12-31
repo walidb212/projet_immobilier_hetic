@@ -47,15 +47,16 @@ pip install -r requirements.txt
 
 1. Télécharger les données : `python src/download.py`
 2. Nettoyer les ventes : `python src/clean.py`
-3. Exécuter `notebooks/01_exploration.ipynb`
-4. Lancer le tableau de bord : `streamlit run app/dashboard.py`
+3. Afficher les prix par période et par type de bien : `python src/agregations.py`
+4. Exécuter `notebooks/01_exploration.ipynb`
+5. Lancer le tableau de bord : `streamlit run app/dashboard.py`
 
 ## Résultats principaux
 
 - Seules 15 % des ventes de logements du 92 se concluent à 200 000 € ou moins ; Villeneuve-la-Garenne est la seule commune où c'est la majorité (64 %).
 - Avec 200 000 €, un jeune actif achète un T1 (prix médian 176 000 € pour 25 m²) ; le T2 médian (282 500 €) reste hors budget.
-- Les logements de moins de 40 m² représentent 24 % des ventes et sont les plus chers au m².
-- Les prix n'ont pas flambé : le prix médian au m² a baissé de 10 % en 5 ans (de 7 197 € à 6 494 €).
+- Les logements de moins de 40 m² représentent 23 % des ventes et sont les plus chers au m².
+- Les prix n'ont pas flambé : le prix médian au m² a baissé de 10 % en 5 ans (de 7 200 € à 6 498 €).
 - Le m² coûte environ 50 % plus cher à Paris que dans le 92, un écart stable sur les 5 ans *(question 4, sous réserve de validation)*.
 
 ## Limites

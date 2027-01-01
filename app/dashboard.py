@@ -13,7 +13,6 @@ from pathlib import Path
 import altair as alt
 import pandas as pd
 import streamlit as st
-
 from vue_carte import vue_carte
 
 RACINE = Path(__file__).resolve().parent.parent

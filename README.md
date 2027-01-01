@@ -46,8 +46,9 @@ pip install -r requirements.txt
 ## Reproduire l'analyse
 
 1. Télécharger les données : `python src/download.py`
-2. Exécuter `notebooks/01_exploration.ipynb`
-3. Lancer le tableau de bord : `streamlit run app/dashboard.py`
+2. Nettoyer les ventes : `python src/clean.py`
+3. Exécuter `notebooks/01_exploration.ipynb`
+4. Lancer le tableau de bord : `streamlit run app/dashboard.py`
 
 ## Résultats principaux
 
@@ -75,3 +76,4 @@ Le détail des anomalies est dans [`docs/anomalies.md`](docs/anomalies.md) et ce
 | À compléter | B — nettoyage, comparaison des communes, dépôt Git | À compléter |
 | À compléter | C — données externes, carte, soutenance | À compléter |
 | À compléter | D — profil des données, squelette du tableau de bord | À compléter |
+

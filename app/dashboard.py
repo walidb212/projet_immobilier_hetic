@@ -14,6 +14,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from vue_carte import vue_carte
+from vue_limites import vue_limites
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.append(str(RACINE / "src"))
@@ -137,6 +138,7 @@ VUES = {
     "Ventes": vue_ventes,
     "Classement des communes": vue_classement,
     "Carte": vue_carte,
+    "Limites et sources": vue_limites,
 }
 
 

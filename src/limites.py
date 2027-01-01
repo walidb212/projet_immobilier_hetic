@@ -1,12 +1,12 @@
-"""Textes des sources et des limites, à afficher dans le tableau de bord."""
+"""Textes des sources et des limites, affichés dans le tableau de bord."""
 
-# À mettre à jour dès que l'équipe a tranché la période (voir PR #38, D2)
-PERIODE = "à confirmer par l'équipe"
+PERIODE = "juillet 2021 à juin 2026"
 
 SOURCES = f"""
 **Ventes** : Demandes de valeurs foncières (DVF) géolocalisées, produites par la DGFiP
 et retraitées par Etalab (Licence Etalab 2.0).
-https://files.data.gouv.fr/geo-dvf/ — téléchargées le 27/12/2026.
+https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/
+Téléchargées le 30/12/2026.
 
 **Population** : Insee, populations de référence 2023 (population municipale).
 https://www.insee.fr/fr/statistiques/8680726 — téléchargées le 27/12/2026.
@@ -18,8 +18,9 @@ LIMITES = """
 - **Prix hors frais de notaire** : le budget de 200 000 € s'entend frais non compris.
 - **Logements neufs exclus** (VEFA) : leur prix n'est pas comparable à celui de l'ancien.
 - **Une vente = un logement** : les ventes de plusieurs logements ou avec local commercial sont écartées.
-- **Prix au m² aberrants retirés** : règle 1,5 × l'écart interquartile, séparément pour les maisons et les appartements. Quelques ventes de luxe réelles peuvent être retirées.
+- **Prix au m² aberrants retirés** (règle 1,5 × l'écart interquartile, par type de bien). Ce retrait touche surtout Neuilly-sur-Seine, qui perd 26 % de ses ventes : son prix médian y est probablement sous-estimé.
 - **Petits effectifs** : aucun indicateur n'est affiché pour une commune de moins de 20 ventes.
-- **Ventes pour 1 000 habitants** : cumul sur toute la période, rapporté à une seule population (2023).
+- **Noms de commune** : le fichier source écrit certaines communes de plusieurs façons. Les communes sont regroupées par code.
+- **Population** : une seule population (2023) pour toute la période, et les ventes pour 1 000 habitants sont cumulées sur 5 ans.
 - **Analyse descriptive** : un écart entre communes montre une différence, pas sa cause.
 """

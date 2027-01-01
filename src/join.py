@@ -1,5 +1,8 @@
-"""Jointure DVF + populations de référence Insee, ventes pour 1 000 habitants.
+"""Jointure ventes nettoyées + populations de référence Insee.
 
+Calcule les ventes pour 1 000 habitants, cumulées sur 5 ans.
+
+Entrée ventes : data/processed/ventes_92.parquet (produit par src/clean.py)
 Source population : Insee, populations de référence 2023
 https://www.insee.fr/fr/statistiques/8680726
 """
@@ -18,7 +21,7 @@ URL_INSEE = "https://www.insee.fr/fr/statistiques/fichier/8680726/ensemble.zip"
 RACINE = Path(__file__).resolve().parent.parent
 DOSSIER_PROCESSED = RACINE / "data" / "processed"
 FICHIER_INSEE = RACINE / "data" / "raw" / "insee" / "donnees_communes.csv"
-FICHIER_DVF = DOSSIER_PROCESSED / f"dvf_{DEPARTEMENT}_brut.parquet"
+FICHIER_VENTES = DOSSIER_PROCESSED / f"ventes_{DEPARTEMENT}.parquet"
 SORTIE = DOSSIER_PROCESSED / f"ventes_pour_1000_hab_{DEPARTEMENT}.parquet"
 
 
@@ -58,17 +61,13 @@ def charger_population() -> pd.DataFrame:
     return df.drop(columns="DEP").reset_index(drop=True)
 
 
-def compter_ventes(dvf: pd.DataFrame) -> pd.DataFrame:
-    """Compte les ventes de logements par commune (une vente = un id_mutation).
+def compter_ventes(ventes: pd.DataFrame) -> pd.DataFrame:
+    """Compte les ventes par commune (une ligne = une vente nettoyée).
 
     Le total porte sur toute la période (5 ans), pas sur une année.
     """
-    logements = dvf[
-        (dvf["nature_mutation"] == "Vente")
-        & dvf["type_local"].isin(["Maison", "Appartement"])
-    ]
-    ventes = logements.groupby("code_commune")["id_mutation"].nunique()
-    return ventes.rename("nb_ventes").reset_index()
+    nombre = ventes.groupby("code_commune").size()
+    return nombre.rename("nb_ventes").reset_index()
 
 
 def joindre(ventes: pd.DataFrame, population: pd.DataFrame) -> pd.DataFrame:
@@ -81,8 +80,8 @@ def joindre(ventes: pd.DataFrame, population: pd.DataFrame) -> pd.DataFrame:
     sans_vente = fusion[fusion["_merge"] == "left_only"]
 
     print(f"Communes Insee ({DEPARTEMENT}) : {len(population)}")
-    print(f"Communes avec ventes dans DVF : {len(ventes)}")
-    print(f"Communes DVF sans correspondance Insee : {len(sans_insee)}")
+    print(f"Communes avec ventes : {len(ventes)}")
+    print(f"Communes de ventes sans correspondance Insee : {len(sans_insee)}")
     if len(sans_insee) > 0:
         print(sans_insee["code_commune"].tolist())
     print(f"Communes Insee sans aucune vente : {len(sans_vente)}")
@@ -105,13 +104,10 @@ def calculer_ventes_pour_1000(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    """Joint DVF et Insee et écrit le tableau par commune en Parquet."""
-    dvf = pd.read_parquet(
-        FICHIER_DVF,
-        columns=["id_mutation", "nature_mutation", "type_local", "code_commune"],
-    )
+    """Joint les ventes nettoyées et l'Insee, écrit le tableau par commune."""
+    ventes_nettoyees = pd.read_parquet(FICHIER_VENTES, columns=["code_commune"])
     population = charger_population()
-    ventes = compter_ventes(dvf)
+    ventes = compter_ventes(ventes_nettoyees)
     resultat = calculer_ventes_pour_1000(joindre(ventes, population))
 
     DOSSIER_PROCESSED.mkdir(parents=True, exist_ok=True)

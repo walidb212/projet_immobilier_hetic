@@ -95,3 +95,13 @@
 | Marnes-la-Coquette | 276 |
 | Boulogne Billancourt | 187 |
 | Issy les Moulineaux | 154 |
+| Fontenay aux Roses | 113 |
+| La Garenne Colombes | 103 |
+| Rueil Malmaison | 65 |
+| Bois Colombes | 49 |
+| Levallois Perret | 33 |
+| Bourg la Reine | 18 |
+| Saint Cloud | 9 |
+| Neuilly sur Seine | 6 |
+| Ville D Avray | 1 |
+| Marnes la Coquette | 1 |

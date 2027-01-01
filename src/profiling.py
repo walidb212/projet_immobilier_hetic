@@ -63,7 +63,7 @@ def rediger_profil(dvf: pd.DataFrame) -> str:
         valeurs = cardinalite(dvf, colonne)
         parties.append(f"## {colonne} : {len(valeurs)} valeurs distinctes")
         # nom_commune a une trentaine de valeurs : on affiche les 40 plus fréquentes
-        parties.append(tableau_markdown(valeurs.head(40)))
+        parties.append(tableau_markdown(valeurs))
     return "\n\n".join(parties) + "\n"
 
 

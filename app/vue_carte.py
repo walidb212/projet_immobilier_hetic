@@ -12,6 +12,10 @@ sys.path.append(str(RACINE / "src"))
 from carte import SEUIL_VENTES, agreger_par_commune
 
 
+def euros(valeur: float) -> str:
+    """Formate un prix au m² avec un espace comme séparateur de milliers."""
+    return f"{valeur:,.0f} €/m²".replace(",", " ")
+
 def vue_carte(ventes: pd.DataFrame) -> None:
     """Une bulle par commune : couleur = prix médian, taille = nombre de ventes."""
     communes = agreger_par_commune(ventes)
@@ -26,9 +30,9 @@ def vue_carte(ventes: pd.DataFrame) -> None:
     moins_chere = avec_prix.loc[avec_prix["prix_median_m2"].idxmin()]
     st.subheader(
         f"{plus_chere['nom_commune']} est la commune la plus chère "
-        f"({plus_chere['prix_median_m2']:,.0f} €/m²), "
+        f"({euros(plus_chere['prix_median_m2'])}), "
         f"{moins_chere['nom_commune']} la moins chère "
-        f"({moins_chere['prix_median_m2']:,.0f} €/m²)".replace(",", " ")
+        f"({euros(moins_chere['prix_median_m2'])})"
     )
     st.caption(
         "Une bulle par commune, jamais une vente. Couleur : prix médian au m². "

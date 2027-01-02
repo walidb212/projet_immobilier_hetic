@@ -18,6 +18,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.append(str(RACINE / "src"))
 
 from classement import BUDGET, SEUIL_VENTES, classer_communes
+from indicateurs import PETITE_SURFACE, calculer_indicateurs
 from outliers import retirer_aberrants
 
 VENTES = RACINE / "data" / "processed" / "ventes_92.parquet"
@@ -64,6 +65,43 @@ def filtrer(ventes: pd.DataFrame) -> pd.DataFrame:
     if villes:
         garder &= ventes["nom_commune"].isin(villes)
     return ventes[garder]
+
+
+def formater(valeur: float | None, unite: str) -> str:
+    """Nombre arrondi avec son unité, ou un tiret s'il n'est pas publié."""
+    if valeur is None:
+        return "–"
+    return f"{valeur:,.0f} {unite}".replace(",", " ")
+
+
+def afficher_indicateurs(ventes: pd.DataFrame) -> None:
+    """Indicateurs clés de la sélection, en tête de page."""
+    valeurs = calculer_indicateurs(ventes)
+    premiere, derniere = ventes["periode"].min(), ventes["periode"].max()
+    evolution = valeurs["evolution_pct"]
+
+    colonnes = st.columns(4)
+    colonnes[0].metric(
+        f"Ventes à {formater(BUDGET, '€')} ou moins",
+        formater(valeurs["part_budget_pct"], "%"),
+    )
+    colonnes[1].metric("Prix médian d'un T1–T2", formater(valeurs["prix_t1_t2"], "€"))
+    colonnes[2].metric(
+        f"Logements de moins de {PETITE_SURFACE} m²",
+        formater(valeurs["part_petites_pct"], "%"),
+    )
+    colonnes[3].metric(
+        "Prix médian au m²",
+        formater(valeurs["prix_m2"], "€"),
+        delta=None
+        if evolution is None
+        else f"{evolution:+.0f} % de {premiere} à {derniere}",
+        delta_color="off",
+    )
+    st.caption(
+        "Prix hors frais de notaire. Un tiret remplace tout indicateur calculé "
+        f"sur moins de {SEUIL_VENTES} ventes."
+    )
 
 
 def vue_ventes(ventes: pd.DataFrame) -> None:
@@ -152,6 +190,7 @@ def main() -> None:
         st.warning("Aucune vente pour cette sélection")
         st.stop()
 
+    afficher_indicateurs(ventes)
     for onglet, vue in zip(st.tabs(list(VUES)), VUES.values(), strict=True):
         with onglet:
             vue(ventes)

@@ -13,6 +13,7 @@ from pathlib import Path
 import altair as alt
 import pandas as pd
 import streamlit as st
+from vue_carte import vue_carte
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.append(str(RACINE / "src"))
@@ -135,6 +136,7 @@ def vue_classement(ventes: pd.DataFrame) -> None:
 VUES = {
     "Ventes": vue_ventes,
     "Classement des communes": vue_classement,
+    "Carte": vue_carte,
 }
 
 

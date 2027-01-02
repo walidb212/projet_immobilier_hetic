@@ -21,6 +21,6 @@ LIMITES = """
 - **Prix au m² aberrants retirés** (règle 1,5 × l'écart interquartile, par type de bien). Ce retrait touche surtout Neuilly-sur-Seine, qui perd 26 % de ses ventes : son prix médian y est probablement sous-estimé.
 - **Petits effectifs** : aucun indicateur n'est affiché pour une commune de moins de 20 ventes.
 - **Noms de commune** : le fichier source écrit certaines communes de plusieurs façons. Les communes sont regroupées par code.
-- **Population** : une seule population (2023) pour toute la période, et les ventes pour 1 000 habitants sont cumulées sur 5 ans.
+- **Population** : une seule population (2023) pour toute la période, et les ventes pour 1 000 habitants sont cumulées sur 5 ans. Elles comptent toutes les ventes nettoyées, alors que le tableau de bord retire les prix au m² aberrants pour calculer les prix : ses nombres de ventes par commune sont donc plus bas.
 - **Analyse descriptive** : un écart entre communes montre une différence, pas sa cause.
 """

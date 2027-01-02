@@ -28,12 +28,13 @@ def vue_carte(ventes: pd.DataFrame) -> None:
 
     plus_chere = avec_prix.loc[avec_prix["prix_median_m2"].idxmax()]
     moins_chere = avec_prix.loc[avec_prix["prix_median_m2"].idxmin()]
-    st.subheader(
-        f"{plus_chere['nom_commune']} est la commune la plus chère "
-        f"({euros(plus_chere['prix_median_m2'])}), "
-        f"{moins_chere['nom_commune']} la moins chère "
-        f"({euros(moins_chere['prix_median_m2'])})"
-    )
+    if len(avec_prix) > 1:
+        st.subheader(
+            f"{plus_chere['nom_commune']} est la commune la plus chère "
+            f"({euros(plus_chere['prix_median_m2'])}), "
+            f"{moins_chere['nom_commune']} la moins chère "
+            f"({euros(moins_chere['prix_median_m2'])})"
+        )
     st.caption(
         "Une bulle par commune, jamais une vente. Couleur : prix médian au m². "
         f"Taille : nombre de ventes. Gris : moins de {SEUIL_VENTES} ventes, "

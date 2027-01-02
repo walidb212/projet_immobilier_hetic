@@ -47,8 +47,9 @@ pip install -r requirements.txt
 
 1. Télécharger les données : `python src/download.py`
 2. Nettoyer les ventes : `python src/clean.py`
-3. Exécuter `notebooks/01_exploration.ipynb`
-4. Lancer le tableau de bord : `streamlit run app/dashboard.py`
+3. Calculer les ventes pour 1 000 habitants : `python src/join.py`
+4. Exécuter `notebooks/01_exploration.ipynb`
+5. Lancer le tableau de bord : `streamlit run app/dashboard.py`
 
 ## Résultats principaux
 
@@ -65,6 +66,7 @@ pip install -r requirements.txt
 - Médianes calculées par vente (une vente peut occuper plusieurs lignes du fichier) ; prix au m² aberrants retirés (1,5 × l'écart interquartile).
 - Communes de moins de 20 ventes sur la sélection : pas d'indicateur publié.
 - Analyse descriptive : un écart entre communes montre une différence, pas sa cause.
+- Les ventes pour 1 000 habitants (`src/join.py`) comptent toutes les ventes nettoyées. Le tableau de bord retire en plus les prix au m² aberrants : ses nombres de ventes par commune sont donc plus bas (26 % de moins pour Neuilly-sur-Seine).
 
 Le détail des anomalies est dans [`docs/anomalies.md`](docs/anomalies.md) et celui des choix d'équipe dans [`docs/decisions.md`](docs/decisions.md).
 
